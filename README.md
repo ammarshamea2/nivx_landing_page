@@ -34,3 +34,9 @@ Pushing to `main` builds and deploys to nivx.org (see `.github/workflows/deploy.
 - Three surfaces: `.on-ink` (black), `.on-paper` (off-white), `.on-red`. A section picks one and everything inside reads its colors from CSS variables.
 - Fonts are self-hosted in `public/fonts` (Archivo for Latin, Alexandria for Arabic), so the site makes no third-party font requests.
 - Layout uses logical properties (`start`/`end`), so one set of styles serves both right-to-left and left-to-right.
+
+## What nivx.org serves
+
+nivx.org publishes the static site in `site/`, the same site as the `gh-pages` branch plus one CSS fix for phones.
+Every push to `main` runs `scripts/assemble-site.sh` and uploads the result.
+The Next.js app is kept in the repository but is not deployed.
