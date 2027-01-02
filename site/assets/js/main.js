@@ -46,8 +46,10 @@ form.addEventListener('submit',e=>{
   const label=x=>x.closest('label').querySelector('span').textContent;
   const text=[d.hello,label(el.name)+': '+el.name.value.trim(),el.reach.value.trim()&&label(el.reach)+': '+el.reach.value.trim(),
     label(el.need)+' '+el.need.value+(about?' ('+about+')':''),label(el.msg)+': '+el.msg.value.trim()].filter(Boolean).join('\n');
-  window.open('https://wa.me/'+d.wa+'?text='+encodeURIComponent(text),'_blank','noopener');
-  note.textContent=d.sent;
+  const url='https://wa.me/'+d.wa+'?text='+encodeURIComponent(text),again=document.createElement('a');
+  window.open(url,'_blank','noopener');
+  again.href=url;again.target='_blank';again.rel='noopener';again.textContent=d.again;
+  note.replaceChildren(d.sent+' ',again);
 });
 
 /* ---------- sections fade in when reached, or at once when jumped past ---------- */
@@ -58,6 +60,10 @@ if(!reduce&&window.IntersectionObserver){
   }),{rootMargin:'0px 0px -6% 0px'});
   $$('.rv').forEach(x=>io.observe(x));
 }
+
+/* ---------- the floating WhatsApp button steps aside for the contact form ---------- */
+const wa=$('.wa');
+if(wa&&window.IntersectionObserver)new IntersectionObserver(l=>wa.classList.toggle('off-screen',l[0].isIntersecting)).observe(form);
 
 /* ---------- GSAP: scroll motion ---------- */
 try{if(anim){

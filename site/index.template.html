@@ -160,7 +160,7 @@ try{if(!localStorage.getItem('nivx-seen')&&!location.hash&&!matchMedia('(prefers
 <p class="kick rv">WORK WITH US</p>
 <h2 class="rv">{{e_h}}</h2>
 <div class="plans">
-<div class="card plan rv"><h3>{{e1}}</h3><p class="pr">{{e1p}}</p><ul><li>{{e1a}}</li><li>{{e1b}}</li><li>{{e1c}}</li></ul><a class="btn" href="#contact" data-need="2" data-about="{{e1}}">{{e1x}}</a></div>
+<div class="card plan rv"><h3>{{e1}}</h3><p class="pr">{{e1p}}</p><ul><li>{{e1a}}</li><li>{{e1b}}</li><li>{{e1c}}</li></ul>{{@courses}}</div>
 <div class="card plan hot rv"><h3>{{e2}}</h3><p class="pr">{{e2p}}</p><ul><li>{{e2a}}</li><li>{{e2b}}</li><li>{{e2c}}</li></ul><a class="btn pri" href="#contact" data-need="1" data-about="{{e2}}">{{e2x}}</a></div>
 <div class="card plan rv"><h3>{{e3}}</h3><p class="pr">{{e3p}}</p><ul><li>{{e3a}}</li><li>{{e3b}}</li><li>{{e3c}}</li></ul><a class="btn" href="#contact" data-need="1" data-about="{{e3}}">{{e3x}}</a></div>
 </div>
@@ -193,7 +193,7 @@ try{if(!localStorage.getItem('nivx-seen')&&!location.hash&&!matchMedia('(prefers
 <h2>{{c_h}}</h2>
 <p class="lead">{{c_l}}</p>
 </div>
-<form id="form" novalidate data-wa="{{@wa}}" data-hello="{{w_hello}}" data-bad="{{w_bad}}" data-sent="{{w_sent}}" data-off="{{w_off}}">
+<form id="form" novalidate data-wa="{{@wa}}" data-hello="{{w_hello}}" data-bad="{{w_bad}}" data-sent="{{w_sent}}" data-again="{{w_again}}" data-off="{{w_off}}">
 {{@formnote}}<label><span>{{f1}}</span><input type="text" name="name" autocomplete="name" required></label>
 <label><span>{{f2}}</span><input type="text" name="reach" autocomplete="email"></label>
 <label><span>{{f3}}</span><select name="need"><option>{{o1}}</option><option>{{o2}}</option><option>{{o4}}</option><option>{{o3}}</option></select></label>

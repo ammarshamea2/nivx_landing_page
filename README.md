@@ -43,7 +43,7 @@ and uploads the result. The Next.js app is kept in the repository but is not dep
 
 - Text: `site/content/ar.json` and `site/content/en.json` (the same keys in both)
 - Structure: `site/index.template.html`
-- WhatsApp number and social links: `site/config.json`. The number is digits only, with
+- WhatsApp number, YouTube channel and social links: `site/config.json`. The number is digits only, with
   the country code. While it is empty the contact form tells visitors it is not active.
 
 `robots.txt`, `sitemap.xml`, `llms.txt` and the structured data are generated from the same text.

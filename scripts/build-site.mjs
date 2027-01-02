@@ -3,7 +3,7 @@
 //
 // site/index.template.html  page structure, with {{key}} placeholders
 // site/content/{ar,en}.json the text of each language
-// site/config.json          WhatsApp number (digits only, with country code) and social links
+// site/config.json          WhatsApp number (digits only, with country code), YouTube channel, social links
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -29,6 +29,12 @@ if (whatsapp && !/^[1-9]\d{7,14}$/.test(whatsapp)) {
   throw new Error("site/config.json: whatsapp must be digits only, with the country code and no + or leading 0");
 }
 
+const youtube = String(config.youtube ?? "");
+if (youtube && !/^https:\/\/(www\.)?youtube\.com\//.test(youtube)) {
+  throw new Error("site/config.json: youtube must be a full https://www.youtube.com/ link");
+}
+const profiles = [youtube, ...config.social].filter(Boolean);
+
 const numbered = (t, prefix, count) =>
   Array.from({ length: count }, (_, i) => ({ name: t[`${prefix}${i + 1}`], text: t[`${prefix}${i + 1}d`] }));
 
@@ -46,7 +52,7 @@ function jsonLd(lang, t) {
       areaServed: ["Syria", "Arab world"],
       knowsLanguage: ["ar", "en"],
       knowsAbout: ["Python", "Telegram bots", "Web development", "Mobile apps", "ESP32", "REST APIs"],
-      ...(config.social.length && { sameAs: config.social }),
+      ...(profiles.length && { sameAs: profiles }),
       ...(whatsapp && {
         contactPoint: {
           "@type": "ContactPoint",
@@ -131,6 +137,9 @@ function page(lang) {
     wabtn: whatsapp
       ? `<a class="wa" href="${escapeHtml(wa(t.w_hello))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.w_btn)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.9z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.800-2.300-1.200-1 .9a6 6 0 0 1-2.100-2.100l.9-1-1.200-2.300z"/></svg></a>\n`
       : "",
+    courses: youtube
+      ? `<a class="btn" href="${escapeHtml(youtube)}" target="_blank" rel="noopener">${escapeHtml(t.yt_x)}</a>`
+      : `<a class="btn" href="#contact" data-need="2" data-about="${escapeHtml(t.e1)}">${escapeHtml(t.e1x)}</a>`,
     jsonld: jsonLd(lang, t),
   };
   const html = read("index.template.html").replace(/\{\{(@?)(\w+)\}\}/g, (whole, special, key) => {
