@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}" dir="{{@dir}}" data-scene="/assets/js/scene.js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{m_title}}</title>
+<meta name="description" content="{{m_desc}}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#050507">
+<link rel="canonical" href="{{@url}}">
+<link rel="alternate" hreflang="ar" href="https://nivx.org/ar/">
+<link rel="alternate" hreflang="en" href="https://nivx.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://nivx.org/ar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIVX">
+<meta property="og:locale" content="{{@oglocale}}">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:title" content="{{m_title}}">
+<meta property="og:description" content="{{m_desc}}">
+<meta property="og:image" content="https://nivx.org/assets/img/og-{{@lang}}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{m_title}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/readex-pro-{{@font}}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>/* the logo intro plays on the first visit only */
+try{if(!localStorage.getItem('nivx-seen')&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('intro');localStorage.setItem('nivx-seen','1')}catch(e){}</script>
+<script type="application/ld+json">{{@jsonld}}</script>
+</head>
+<body>
+<a class="skip" href="#top">{{skip}}</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="nivx" viewBox="-6 -6 609 723"><polygon points="250,361 250,356 393,356 399,361 511,463 511,458 597,536 597,711" fill="#E5262E"/><polygon points="266.8,368 396.3,368 590,544.1 590,694" fill="#000"/><polygon points="0,0 0,404 180,577 180,457 98,371 98,223 250,361 399,361" fill="#F4F4F6"/><polygon points="456,97 456,212 511,273 511,463 597,541 597,230" fill="#F4F4F6"/><polygon points="0,0 401.2,363 390.8,363 0,9.4" fill="#E5262E"/></symbol>
+<symbol id="i-py" viewBox="0 0 160 120"><rect x="18" y="18" width="124" height="84" rx="8"/><path d="M18 38h124"/><circle cx="30" cy="28" r="2.5" stroke="#FF4D55"/><circle cx="40" cy="28" r="2.5"/><path d="M32 56l12 9-12 9"/><path d="M52 74h26" stroke="#FF4D55"/><path d="M32 90h44M84 90h20" opacity=".5"/></symbol>
+<symbol id="i-bot" viewBox="0 0 160 120"><rect x="20" y="20" width="84" height="46" rx="12"/><path d="M38 66v14l16-14"/><path d="M36 38h52M36 50h32" opacity=".5"/><path d="M92 104l48-22-16 40-9-15z" stroke="#FF4D55"/><path d="M115 107l25-25" stroke="#FF4D55"/></symbol>
+<symbol id="i-web" viewBox="0 0 160 120"><rect x="14" y="18" width="132" height="86" rx="8"/><path d="M14 36h132"/><circle cx="26" cy="27" r="2.5" stroke="#FF4D55"/><rect x="26" y="46" width="30" height="48" rx="3" opacity=".5"/><rect x="66" y="46" width="68" height="24" rx="3" stroke="#FF4D55"/><path d="M66 80h68M66 90h40" opacity=".5"/></symbol>
+<symbol id="i-iot" viewBox="0 0 160 120"><rect x="50" y="34" width="60" height="56" rx="6"/><rect x="68" y="50" width="24" height="24" rx="2" stroke="#FF4D55"/><path d="M62 34V22M80 34V22M98 34V22M62 102V90M80 102V90M98 102V90M50 48H38M50 62H38M50 76H38M122 62h-12M122 76h-12"/><path d="M120 34a14 14 0 0 1 14 14M120 22a26 26 0 0 1 26 26" stroke="#FF4D55"/></symbol>
+<symbol id="i-mob" viewBox="0 0 160 120"><rect x="54" y="10" width="52" height="100" rx="10"/><path d="M72 20h16"/><rect x="64" y="34" width="32" height="22" rx="3" stroke="#FF4D55"/><path d="M64 66h32M64 76h22" opacity=".5"/><circle cx="80" cy="96" r="5"/></symbol>
+<symbol id="i-api" viewBox="0 0 160 120"><rect x="12" y="40" width="46" height="40" rx="6"/><rect x="102" y="40" width="46" height="40" rx="6"/><path d="M28 54c-5 0-5 12 0 12M42 54c5 0 5 12 0 12" opacity=".6"/><path d="M118 54l-6 6 6 6M132 54l6 6-6 6" opacity=".6"/><path d="M64 52h30m-7-6l7 6-7 6" stroke="#FF4D55"/><path d="M96 70H66m7-6l-7 6 7 6" stroke="#FF4D55"/></symbol>
+<symbol id="i-rev" viewBox="0 0 160 120"><circle cx="70" cy="54" r="30"/><path d="M92 76l30 28"/><path d="M60 46l-9 8 9 8M80 46l9 8-9 8" opacity=".6"/><path d="M110 28l9 9 17-19" stroke="#FF4D55"/></symbol>
+</svg>
+
+<div id="pl" aria-hidden="true"><svg viewBox="-12 -16 621 739"><g class="fin"><polygon points="250,361 250,356 393,356 399,361 511,463 511,458 597,536 597,711" fill="#E5262E"/><polygon points="266.8,368 396.3,368 590,544.1 590,694" fill="#000"/></g><polygon class="w w1" points="0,0 0,404 180,577 180,457 98,371 98,223 250,361 399,361"/><polygon class="w w2" points="456,97 456,212 511,273 511,463 597,541 597,230"/><path class="tr" d="M2,6.5 L397.65,364.5 L593.5,542.55 L593.5,702.5 L258.4,364.5 L397.65,364.5"/><polygon class="fin" points="0,0 401.2,363 390.8,363 0,9.4" fill="#E5262E"/></svg></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="NIVX"><svg aria-hidden="true"><use href="#nivx"/></svg><b>NIV<span class="x">X</span></b></a>
+<nav class="links" id="menu" aria-label="{{nav_l}}"><a href="#academy">{{n1}}</a><a href="#services">{{n2}}</a><a href="#products">{{n5}}</a><a href="#process">{{n3}}</a><a href="#faq">{{n6}}</a><a href="#contact">{{n4}}</a><a class="lang" href="/{{@other}}/" hreflang="{{@other}}" lang="{{@other}}">{{lang_full}}</a></nav>
+<div class="acts"><a id="lang" href="/{{@other}}/" hreflang="{{@other}}" lang="{{@other}}" aria-label="{{lang_full}}">{{lang_short}}</a><a class="btn pri" href="#contact">{{cta}}</a><button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{menu_open}}" data-open="{{menu_open}}" data-close="{{menu_close}}"><i></i><i></i></button></div>
+</div>
+</header>
+
+<main class="page">
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<p class="kick hf">REDEFINE THE FUTURE</p>
+<h1 class="h1"><span class="ln"><span>{{h1a}}</span></span><span class="ln"><span>{{h1b}}</span></span></h1>
+<p class="lead hf">{{hs}}</p>
+<div class="hb hf"><a class="btn pri mag" href="#academy">{{b1}}</a><a class="btn mag" href="#services">{{b2}}</a></div>
+</div>
+<div class="hero-art" aria-hidden="true"><svg><use href="#nivx"/></svg></div>
+</div>
+<div class="scr" aria-hidden="true"><i></i><span>{{sc}}</span></div>
+</section>
+
+<div class="mqw" aria-hidden="true"><div class="mq"><span>PYTHON</span><i>/</i><span>TELEGRAM BOTS</span><i>/</i><span>JAVASCRIPT</span><i>/</i><span>ESP32</span><i>/</i><span>REST APIS</span><i>/</i><span>SQLITE</span><i>/</i><span>AUTOMATION</span><i>/</i><span>WEB APPS</span><i>/</i><span>PYTHON</span><i>/</i><span>TELEGRAM BOTS</span><i>/</i><span>JAVASCRIPT</span><i>/</i><span>ESP32</span><i>/</i><span>REST APIS</span><i>/</i><span>SQLITE</span><i>/</i><span>AUTOMATION</span><i>/</i><span>WEB APPS</span><i>/</i></div></div>
+
+<section id="academy">
+<div class="ghost" aria-hidden="true">ACADEMY</div>
+<div class="wrap">
+<p class="kick rv">ACADEMY</p>
+<h2 class="rv" data-fx="0">{{a_h}}</h2>
+<p class="lead rv">{{a_l}}</p>
+<div class="tracks">
+<article class="card tr-c tilt rv"><svg class="ill" aria-hidden="true"><use href="#i-py"/></svg><span class="lv">{{lv1}}</span><h3>{{t1}}</h3><p>{{t1d}}</p><a class="ask" href="#contact" data-need="2" data-about="{{t1}}">{{ask_t}}<span class="sr"> {{t1}}</span></a></article>
+<article class="card tr-c tilt rv"><svg class="ill" aria-hidden="true"><use href="#i-bot"/></svg><span class="lv">{{lv2}}</span><h3>{{t2}}</h3><p>{{t2d}}</p><a class="ask" href="#contact" data-need="2" data-about="{{t2}}">{{ask_t}}<span class="sr"> {{t2}}</span></a></article>
+<article class="card tr-c tilt rv"><svg class="ill" aria-hidden="true"><use href="#i-web"/></svg><span class="lv">{{lv2}}</span><h3>{{t3}}</h3><p>{{t3d}}</p><a class="ask" href="#contact" data-need="2" data-about="{{t3}}">{{ask_t}}<span class="sr"> {{t3}}</span></a></article>
+<article class="card tr-c tilt rv"><svg class="ill" aria-hidden="true"><use href="#i-iot"/></svg><span class="lv">{{lv3}}</span><h3>{{t4}}</h3><p>{{t4d}}</p><a class="ask" href="#contact" data-need="2" data-about="{{t4}}">{{ask_t}}<span class="sr"> {{t4}}</span></a></article>
+</div>
+</div>
+</section>
+
+<section class="demo">
+<div class="wrap">
+<div>
+<p class="kick rv">LIVE CODE</p>
+<h2 class="rv">{{d_h}}</h2>
+<p class="lead rv">{{d_l}}</p>
+</div>
+<div class="stage rv">
+<div class="code"><header><i></i><i></i><i></i><span>bot.py</span></header><pre><span class="cl"><span class="k">import</span> telebot</span><span class="cl"></span><span class="cl">bot = telebot.<span class="f">TeleBot</span>(TOKEN)</span><span class="cl"></span><span class="cl"><span class="c">@bot.message_handler(commands=[</span><span class="s">'start'</span><span class="c">])</span></span><span class="cl"><span class="k">def</span> <span class="f">start</span>(msg):</span><span class="cl">    bot.reply_to(msg, <span class="s">"Welcome to NIVX"</span>)</span><span class="cl"></span><span class="cl">bot.<span class="f">infinity_polling</span>()</span></pre></div>
+<div class="phone"><header><svg aria-hidden="true"><use href="#nivx"/></svg>NIVX Bot</header><div class="msg me">/start</div><div class="msg bot">Welcome to NIVX</div></div>
+<p class="cap" dir="auto">{{d_c}}</p>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="ghost" aria-hidden="true">SERVICES</div>
+<div class="wrap">
+<p class="kick rv">SERVICES</p>
+<h2 class="rv" data-fx="1">{{s_h}}</h2>
+<p class="lead rv">{{s_l}}</p>
+<div class="svc rv">
+<div class="tabs" role="tablist" aria-label="{{n2}}">
+<button class="tab" role="tab" type="button" id="tab1" aria-controls="pan1" aria-selected="true">{{s1}}</button>
+<button class="tab" role="tab" type="button" id="tab2" aria-controls="pan2" aria-selected="false" tabindex="-1">{{s2}}</button>
+<button class="tab" role="tab" type="button" id="tab3" aria-controls="pan3" aria-selected="false" tabindex="-1">{{s3}}</button>
+<button class="tab" role="tab" type="button" id="tab4" aria-controls="pan4" aria-selected="false" tabindex="-1">{{s4}}</button>
+<button class="tab" role="tab" type="button" id="tab5" aria-controls="pan5" aria-selected="false" tabindex="-1">{{s5}}</button>
+<button class="tab" role="tab" type="button" id="tab6" aria-controls="pan6" aria-selected="false" tabindex="-1">{{s6}}</button>
+</div>
+<div class="card pan">
+<div class="pan-in" role="tabpanel" id="pan1" aria-labelledby="tab1"><svg class="ill" aria-hidden="true"><use href="#i-web"/></svg><h3>{{s1}}</h3><p>{{s1d}}</p><a class="btn pri" href="#contact" data-need="1" data-about="{{s1}}">{{b3}}</a></div>
+<div class="pan-in" role="tabpanel" id="pan2" aria-labelledby="tab2" hidden><svg class="ill" aria-hidden="true"><use href="#i-bot"/></svg><h3>{{s2}}</h3><p>{{s2d}}</p><a class="btn pri" href="#contact" data-need="1" data-about="{{s2}}">{{b3}}</a></div>
+<div class="pan-in" role="tabpanel" id="pan3" aria-labelledby="tab3" hidden><svg class="ill" aria-hidden="true"><use href="#i-mob"/></svg><h3>{{s3}}</h3><p>{{s3d}}</p><a class="btn pri" href="#contact" data-need="1" data-about="{{s3}}">{{b3}}</a></div>
+<div class="pan-in" role="tabpanel" id="pan4" aria-labelledby="tab4" hidden><svg class="ill" aria-hidden="true"><use href="#i-iot"/></svg><h3>{{s4}}</h3><p>{{s4d}}</p><a class="btn pri" href="#contact" data-need="1" data-about="{{s4}}">{{b3}}</a></div>
+<div class="pan-in" role="tabpanel" id="pan5" aria-labelledby="tab5" hidden><svg class="ill" aria-hidden="true"><use href="#i-api"/></svg><h3>{{s5}}</h3><p>{{s5d}}</p><a class="btn pri" href="#contact" data-need="1" data-about="{{s5}}">{{b3}}</a></div>
+<div class="pan-in" role="tabpanel" id="pan6" aria-labelledby="tab6" hidden><svg class="ill" aria-hidden="true"><use href="#i-rev"/></svg><h3>{{s6}}</h3><p>{{s6d}}</p><a class="btn pri" href="#contact" data-need="1" data-about="{{s6}}">{{b3}}</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="products">
+<div class="ghost" aria-hidden="true">PRODUCTS</div>
+<div class="wrap">
+<p class="kick rv">PRODUCTS</p>
+<h2 class="rv" data-fx="3">{{pr_h}}</h2>
+<p class="lead rv">{{pr_l}}</p>
+<div class="prods">
+<article class="card prod rv"><img src="/assets/img/product-store.webp" width="800" height="1000" loading="lazy" decoding="async" alt="{{pr1_alt}}"><div><span class="lv">{{pr1_for}}</span><h3>{{pr1}}</h3><p>{{pr1d}}</p><ul><li>{{pr1a}}</li><li>{{pr1b}}</li><li>{{pr1c}}</li></ul><a class="btn" href="#contact" data-need="3" data-about="{{pr1}}">{{ask_p}}</a></div></article>
+<article class="card prod rv"><img src="/assets/img/product-time.webp" width="800" height="1000" loading="lazy" decoding="async" alt="{{pr2_alt}}"><div><span class="lv">{{pr2_for}}</span><h3>{{pr2}}</h3><p>{{pr2d}}</p><ul><li>{{pr2a}}</li><li>{{pr2b}}</li><li>{{pr2c}}</li></ul><a class="btn" href="#contact" data-need="3" data-about="{{pr2}}">{{ask_p}}</a></div></article>
+</div>
+<p class="cap2">{{pr_note}}</p>
+</div>
+</section>
+
+<section id="process">
+<div class="ghost" aria-hidden="true">PROCESS</div>
+<div class="wrap">
+<p class="kick rv">PROCESS</p>
+<h2 class="rv">{{p_h}}</h2>
+<div class="proc" data-fx="4"><span class="pline" aria-hidden="true"></span><ol>
+<li class="rv"><b>1</b><h3>{{p1}}</h3><p>{{p1d}}</p></li>
+<li class="rv"><b>2</b><h3>{{p2}}</h3><p>{{p2d}}</p></li>
+<li class="rv"><b>3</b><h3>{{p3}}</h3><p>{{p3d}}</p></li>
+<li class="rv"><b>4</b><h3>{{p4}}</h3><p>{{p4d}}</p></li>
+</ol></div>
+</div>
+</section>
+
+<section id="work">
+<div class="wrap">
+<p class="kick rv">WORK WITH US</p>
+<h2 class="rv">{{e_h}}</h2>
+<div class="plans">
+<div class="card plan rv"><h3>{{e1}}</h3><p class="pr">{{e1p}}</p><ul><li>{{e1a}}</li><li>{{e1b}}</li><li>{{e1c}}</li></ul><a class="btn" href="#contact" data-need="2" data-about="{{e1}}">{{e1x}}</a></div>
+<div class="card plan hot rv"><h3>{{e2}}</h3><p class="pr">{{e2p}}</p><ul><li>{{e2a}}</li><li>{{e2b}}</li><li>{{e2c}}</li></ul><a class="btn pri" href="#contact" data-need="1" data-about="{{e2}}">{{e2x}}</a></div>
+<div class="card plan rv"><h3>{{e3}}</h3><p class="pr">{{e3p}}</p><ul><li>{{e3a}}</li><li>{{e3b}}</li><li>{{e3c}}</li></ul><a class="btn" href="#contact" data-need="1" data-about="{{e3}}">{{e3x}}</a></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<p class="kick rv">FAQ</p>
+<h2 class="rv" data-fx="2">{{q_h}}</h2>
+<div class="faq">
+<details class="rv" open><summary><h3>{{q1}}</h3></summary><p>{{q1a}}</p></details>
+<details class="rv"><summary><h3>{{q2}}</h3></summary><p>{{q2a}}</p></details>
+<details class="rv"><summary><h3>{{q3}}</h3></summary><p>{{q3a}}</p></details>
+<details class="rv"><summary><h3>{{q4}}</h3></summary><p>{{q4a}}</p></details>
+<details class="rv"><summary><h3>{{q5}}</h3></summary><p>{{q5a}}</p></details>
+<details class="rv"><summary><h3>{{q6}}</h3></summary><p>{{q6a}}</p></details>
+<details class="rv"><summary><h3>{{q7}}</h3></summary><p>{{q7a}}</p></details>
+<details class="rv"><summary><h3>{{q8}}</h3></summary><p>{{q8a}}</p></details>
+<details class="rv"><summary><h3>{{q9}}</h3></summary><p>{{q9a}}</p></details>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="card ct rv">
+<div>
+<p class="kick">CONTACT</p>
+<h2>{{c_h}}</h2>
+<p class="lead">{{c_l}}</p>
+</div>
+<form id="form" novalidate data-wa="{{@wa}}" data-hello="{{w_hello}}" data-bad="{{w_bad}}" data-sent="{{w_sent}}" data-off="{{w_off}}">
+{{@formnote}}<label><span>{{f1}}</span><input type="text" name="name" autocomplete="name" required></label>
+<label><span>{{f2}}</span><input type="text" name="reach" autocomplete="email"></label>
+<label><span>{{f3}}</span><select name="need"><option>{{o1}}</option><option>{{o2}}</option><option>{{o4}}</option><option>{{o3}}</option></select></label>
+<label><span>{{f4}}</span><textarea name="msg" rows="4" required></textarea></label>
+<button class="btn pri" type="submit">{{f5}}</button>
+<p id="fnote" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<a class="brand" href="#top" aria-label="NIVX"><svg aria-hidden="true"><use href="#nivx"/></svg><b>NIV<span class="x">X</span></b></a>
+<nav aria-label="Footer"><a href="#academy">{{n1}}</a><a href="#services">{{n2}}</a><a href="#products">{{n5}}</a><a href="#process">{{n3}}</a><a href="#faq">{{n6}}</a><a href="#contact">{{n4}}</a></nav>
+<p class="fdesc">{{foot}}</p>
+<span dir="ltr">© {{@year}} NIVX</span>
+</div>
+</footer>
+
+{{@wabtn}}<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

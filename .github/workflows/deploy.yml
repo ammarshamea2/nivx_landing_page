@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: ./scripts/assemble-site.sh
+      - run: node scripts/build-site.mjs
 
       - name: Upload static export
         env:
